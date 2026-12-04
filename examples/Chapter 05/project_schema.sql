@@ -1,0 +1,93 @@
+-- Шаблон курсового проекта.
+-- Раскомментируйте один из вариантов или адаптируйте под свою тему.
+-- Все объекты создаются в отдельной схеме project.
+
+CREATE SCHEMA IF NOT EXISTS project;
+SET search_path = project, public;
+
+-- ============================================================
+-- Вариант A. Городская инфраструктура
+-- ============================================================
+-- CREATE TABLE district (
+--   id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+--   name text NOT NULL UNIQUE,
+--   geom geometry(MultiPolygon, 4326) NOT NULL
+-- );
+--
+-- CREATE TABLE stop (
+--   id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+--   name text NOT NULL,
+--   district_id integer NOT NULL REFERENCES district(id),
+--   geog geography(Point, 4326) NOT NULL
+-- );
+--
+-- CREATE TABLE facility (
+--   id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+--   name text NOT NULL,
+--   category text NOT NULL,
+--   geog geography(Point, 4326) NOT NULL
+-- );
+--
+-- CREATE TABLE route (
+--   id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+--   name text NOT NULL UNIQUE
+-- );
+--
+-- CREATE TABLE route_stop (
+--   route_id integer NOT NULL REFERENCES route(id),
+--   stop_id integer NOT NULL REFERENCES stop(id),
+--   sequence_no integer NOT NULL,
+--   PRIMARY KEY (route_id, stop_id),
+--   UNIQUE (route_id, sequence_no)
+-- );
+
+-- ============================================================
+-- Вариант B. Спутниковые сцены
+-- ============================================================
+-- CREATE TABLE aoi (
+--   id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+--   name text NOT NULL,
+--   geom geometry(Polygon, 4326) NOT NULL
+-- );
+--
+-- CREATE TABLE scene (
+--   id text PRIMARY KEY,
+--   captured_at timestamptz NOT NULL,
+--   cloud_cover numeric CHECK (cloud_cover BETWEEN 0 AND 100),
+--   platform text,
+--   tile text,
+--   geom geometry(MultiPolygon, 4326) NOT NULL
+-- );
+--
+-- CREATE TABLE scene_asset (
+--   scene_id text REFERENCES scene(id),
+--   asset_name text NOT NULL,
+--   href text NOT NULL,
+--   PRIMARY KEY (scene_id, asset_name)
+-- );
+
+-- ============================================================
+-- Вариант C. Кадастр
+-- ============================================================
+-- CREATE TABLE parcel (
+--   id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+--   cadastral_no text NOT NULL UNIQUE,
+--   category text NOT NULL,
+--   status text NOT NULL DEFAULT 'active'
+--     CHECK (status IN ('active', 'blocked', 'archived')),
+--   geom geometry(Polygon, 4326) NOT NULL
+-- );
+--
+-- CREATE TABLE right_record (
+--   id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+--   parcel_id integer NOT NULL REFERENCES parcel(id),
+--   right_type text NOT NULL,
+--   owner text NOT NULL,
+--   registered_at date NOT NULL
+-- );
+
+-- Индексы: добавьте после выбора варианта.
+-- CREATE INDEX stop_district_idx ON stop(district_id);
+-- CREATE INDEX stop_geog_gix ON stop USING GIST (geog);
+-- CREATE INDEX scene_geom_gix ON scene USING GIST (geom);
+-- CREATE INDEX parcel_geom_gix ON parcel USING GIST (geom);
