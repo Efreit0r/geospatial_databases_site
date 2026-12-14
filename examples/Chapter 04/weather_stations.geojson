@@ -1,0 +1,47 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "station_id": "spb",
+    "name": "Санкт-Петербург"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     30.3351,
+     59.9343
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "station_id": "msk",
+    "name": "Москва"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     37.6173,
+     55.7558
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "station_id": "nsk",
+    "name": "Новосибирск"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     82.9357,
+     55.0084
+    ]
+   }
+  }
+ ]
+}

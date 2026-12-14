@@ -1,0 +1,38 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Санкт-Петербург, учебный AOI"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       30.0,
+       59.8
+      ],
+      [
+       30.6,
+       59.8
+      ],
+      [
+       30.6,
+       60.1
+      ],
+      [
+       30.0,
+       60.1
+      ],
+      [
+       30.0,
+       59.8
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}
